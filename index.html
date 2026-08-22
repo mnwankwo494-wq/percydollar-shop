@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PERCYDOLLAR — Shop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f7f7f8;color:#171717}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #eee}
+.bar{max-width:1100px;margin:auto;padding:15px 18px;display:flex;align-items:center;gap:14px}
+.logo{font-weight:900;font-size:22px;letter-spacing:1px;white-space:nowrap}
+.search{flex:1;display:flex;background:#f2f2f4;border-radius:13px;padding:4px}
+.search input{width:100%;border:0;background:transparent;padding:12px;outline:0;font-size:15px}
+.search button,.cart{border:0;background:#111;color:#fff;border-radius:10px;padding:11px 14px;font-weight:700}
+.cart{white-space:nowrap}.hero{max-width:1100px;margin:18px auto;padding:0 18px}
+.heroBox{border-radius:24px;background:linear-gradient(135deg,#111,#3a3a3a);color:white;padding:32px 24px}
+.hero h1{font-size:clamp(30px,7vw,58px);margin:0 0 8px}.hero p{color:#ddd;margin:0 0 20px}.shop{display:inline-block;background:#fff;color:#111;text-decoration:none;padding:12px 17px;border-radius:12px;font-weight:800}
+.wrap{max-width:1100px;margin:auto;padding:0 18px 35px}
+h2{margin:25px 0 13px}.cats{display:flex;gap:9px;overflow:auto;padding-bottom:5px}.cat{border:1px solid #ddd;background:white;border-radius:999px;padding:10px 15px;white-space:nowrap;cursor:pointer}.cat.active{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.card{background:#fff;border:1px solid #eee;border-radius:18px;overflow:hidden;box-shadow:0 3px 12px #00000008}.pic{height:170px;background:linear-gradient(135deg,#ddd,#aaa);display:grid;place-items:center;font-size:50px}.info{padding:13px}.name{font-weight:800}.price{margin-top:6px;font-weight:900}.add{width:100%;margin-top:11px;border:0;background:#111;color:#fff;padding:11px;border-radius:10px;font-weight:800}
+.empty{padding:35px;text-align:center;color:#777;display:none}
+footer{text-align:center;padding:25px;color:#777;font-size:13px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.pic{height:210px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="logo">PERCYDOLLAR</div>
+<div class="search"><input id="q" placeholder="Search products..." oninput="render()"><button onclick="render()">Search</button></div>
+<button class="cart" onclick="showCart()">Cart (<span id="count">0</span>)</button>
+</div></header>
+
+<section class="hero"><div class="heroBox">
+<h1>Shop your style.</h1><p>Discover fresh collections, choose your items and build your cart.</p>
+<a class="shop" href="#products">Shop now</a>
+</div></section>
+
+<main class="wrap">
+<h2>Collections</h2>
+<div class="cats">
+<button class="cat active" onclick="setCat('All',this)">All</button>
+<button class="cat" onclick="setCat('Fashion',this)">Fashion</button>
+<button class="cat" onclick="setCat('Shoes',this)">Shoes</button>
+<button class="cat" onclick="setCat('Bags',this)">Bags</button>
+<button class="cat" onclick="setCat('Accessories',this)">Accessories</button>
+</div>
+
+<h2 id="products">Products</h2>
+<div id="grid" class="grid"></div><div id="empty" class="empty">No products found.</div>
+</main>
+<footer>© 2026 PERCYDOLLAR • Your online shop</footer>
+
+<script>
+const products=[
+{name:"Classic Sneaker",cat:"Shoes",price:28000,icon:"👟"},
+{name:"Urban Boots",cat:"Shoes",price:42000,icon:"🥾"},
+{name:"Everyday Tote",cat:"Bags",price:22000,icon:"👜"},
+{name:"Street Backpack",cat:"Bags",price:30000,icon:"🎒"},
+{name:"Premium T-Shirt",cat:"Fashion",price:15000,icon:"👕"},
+{name:"Denim Jacket",cat:"Fashion",price:35000,icon:"🧥"},
+{name:"Classic Cap",cat:"Accessories",price:9000,icon:"🧢"},
+{name:"Statement Watch",cat:"Accessories",price:27000,icon:"⌚"}
+];
+let cat="All",cart=[];
+const money=n=>"₦"+n.toLocaleString();
+function setCat(c,el){cat=c;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));el.classList.add('active');render()}
+function render(){
+ let q=document.getElementById('q').value.toLowerCase();
+ let list=products.filter(p=>(cat==="All"||p.cat===cat)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
+ document.getElementById('grid').innerHTML=list.map((p,i)=>`<article class="card"><div class="pic">${p.icon}</div><div class="info"><div class="name">${p.name}</div><div>${p.cat}</div><div class="price">${money(p.price)}</div><button class="add" onclick="add('${p.name}')">Add to cart</button></div></article>`).join('');
+ document.getElementById('empty').style.display=list.length?'none':'block';
+}
+function add(name){cart.push(name);document.getElementById('count').textContent=cart.length}
+function showCart(){alert(cart.length?("Your cart:\\n\\n"+cart.map((x,i)=>(i+1)+". "+x).join("\\n")):"Your cart is empty.")}
+render();
+</script>
+</body>
+</html>
